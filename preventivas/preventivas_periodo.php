@@ -77,10 +77,10 @@ include ("../conexao.php");
                                     </select>
                                 </div>
                                 <div class="col-12 d-flex justify-content-end">
-                                    <button type="submit" class="btn btn-primary">Gerar preventivas</button>
+                                    <button type="submit" class="btn btn-primary">Visualizar</button>
                                     <!-- botao para voltar ao menu principal -->
 
-                                    <a class="btn btn-secondary ms-2" href="/gop/menu.php">Voltar ao menu principal</a>
+                                    <a class="btn btn-secondary ms-2" href="/gop/menu.php">Voltar ao menu</a>
                                 </div>
                             </div>
                         </form>

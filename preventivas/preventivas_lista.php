@@ -5,7 +5,7 @@ if (!isset($_SESSION['newsession'])) {
 }
 $c_sql_recurso = $_SESSION['sqlrecurso'];
 $c_sql_espaco = $_SESSION['sqlespaco'];
-$c_sql_avulso    = $_SESSION['c_sql_avulso'];
+$c_sql_avulso    = $_SESSION['sqlgeral'];
 
 //echo $c_sql_recurso;
 include('../links.php');
