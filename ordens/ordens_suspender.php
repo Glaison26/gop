@@ -77,6 +77,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $ordem = $i_id;
             $c_data_suspensao = new DateTime($_POST['data_suspensao']);
             $c_data_suspensao = $c_data_suspensao->format('Y-m-d');
+            // formatar data da suspensão para exibição no corpo do email no farmato dd/mm/yyyy
+            $c_data_suspensao = date('d/m/Y', strtotime($c_data_suspensao));
+
             $c_motivo_suspensao = $_POST['motivo'];
 
             $c_assunto = "Suspensão de Ordem de Serviço no GOP";
