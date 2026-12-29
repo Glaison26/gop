@@ -17,6 +17,7 @@ $c_senha = "";
 $c_senha2 = "";
 $c_tipo = "";
 $i_id_setor = "";
+$c_email_copia = "";
 
 // variaveis para mensagens de erro e suscessso da gravação
 $msg_gravou = "";
@@ -240,6 +241,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <label class="col-sm-3 col-form-label">e-mail (*)</label>
                     <div class="col-sm-6">
                         <input type="email" id="email" class="form-control" name="email" value="<?php echo $c_email; ?>" required>
+                    </div>
+                </div>
+                <!-- campo para digitar cópia de e-mail para envio de cópia de e-mail do sistema -->
+                <div class="row mb-3">
+                    <label class="col-sm-3 col-form-label">Cópia de e-mail</label>
+                    <div class="col-sm-6">
+                        <input type="email" id="email_copia" class="form-control" name="email_copia" value="<?php echo $c_email_copia; ?>">
                     </div>
                 </div>
                 <div class="row mb-3">

@@ -47,11 +47,12 @@ if (($_SERVER['REQUEST_METHOD'] == 'POST')) {
 
     // procuro solicitante
     $c_solicitante = $_SESSION['c_usuario'];
-    $c_sql_solicitante = "Select id,email from usuarios where login='$c_solicitante'";
+    $c_sql_solicitante = "Select id,email, email_cc from usuarios where login='$c_solicitante'";
     $result_solicitante = $conection->query($c_sql_solicitante);
     $registro_solicitante = $result_solicitante->fetch_assoc();
     $i_solicitante = $registro_solicitante['id'];
     $c_email = $registro_solicitante['email'];
+    $c_email_copia = $registro_solicitante['email_cc'];
     $c_responsavel = $_POST['responsavel'];
 
     // tipo da solicitação

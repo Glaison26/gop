@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {  // metodo get para carregar dados no
     $c_senha2 = base64_decode($registro['senha']);  // senha descriptografia;
     $i_id_perfil = $registro['id_perfil'];
     $i_id_setor = $registro['id_setor'];
+    $c_email_copia = $registro['email_cc'];
     
 
     if ($c_ativo == 'S') {
@@ -59,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {  // metodo get para carregar dados no
     $c_tipo = $_POST['tipo'];
     $c_email = $_POST['email'];
     $i_id_setor = $_POST['setor'];
+    $c_email_copia = $_POST['email_copia'];
     // pego o id do setor selecionado para gravar no banco
     $c_sql_setor = "select id from setores where descricao='$i_id_setor'";
     $result_setor = $conection->query($c_sql_setor);
@@ -109,7 +111,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {  // metodo get para carregar dados no
         $c_senha = base64_encode($c_senha);
         // faço a Leitura da tabela com sql
         $c_sql = "Update Usuarios" .
-            " SET nome = '$c_nome', login ='$c_login', senha ='$c_senha', cpf ='$c_cpf', ativo='$c_ativo', tipo='$c_tipo', email='$c_email', id_setor='$i_id_setor'" .
+            " SET nome = '$c_nome', login ='$c_login', senha ='$c_senha', cpf ='$c_cpf', ativo='$c_ativo', tipo='$c_tipo',
+             email='$c_email', id_setor='$i_id_setor', email_cc='$c_email_copia'" .
             " where id=$c_id";
 
         $result = $conection->query($c_sql);
@@ -269,6 +272,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {  // metodo get para carregar dados no
                     <label class="col-sm-3 col-form-label">e-mail (*)</label>
                     <div class="col-sm-6">
                         <input type="email" id="email" class="form-control" name="email" value="<?php echo $c_email; ?>" required>
+                    </div>
+                </div>
+                 <div class="row mb-3">
+                    <label class="col-sm-3 col-form-label">Cópia de e-mail</label>
+                    <div class="col-sm-6">
+                        <input type="email" id="email_copia" class="form-control" name="email_copia" value="<?php echo $c_email_copia; ?>">
                     </div>
                 </div>
 

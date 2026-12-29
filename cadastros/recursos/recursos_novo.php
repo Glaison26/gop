@@ -138,6 +138,53 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $c_treinamento = $_POST['treinamento'];
 
     do {
+        // verifico separadame se os campos obrigatórios foram preenchidos descrição, patrimônio, fornecedor, fabricante, oficina, espaço físico, centro de custo, tipo e setor gerando mensagem de erro personalizada para cada campo
+        if (empty($c_descricao)) {
+            $msg_erro = "Campo Descrição é obrigatório!";
+            break;
+        }
+
+        if (empty($c_patrimonio)) {
+            $msg_erro = "Campo Patrimônio é obrigatório!";
+            break;
+        }
+
+        if (empty($c_fornecedor)) {
+            $msg_erro = "Campo Fornecedor é obrigatório!";
+            break;
+        }
+
+        if (empty($c_fabricante)) {
+            $msg_erro = "Campo Fabricante é obrigatório!";
+            break;
+        }
+
+        if (empty($c_oficina)) {
+            $msg_erro = "Campo Oficina é obrigatório!";
+            break;
+        }
+
+        if (empty($c_espaco)) {
+            $msg_erro = "Campo Espaço Físico é obrigatório!";
+            break;
+        }
+
+        if (empty($c_centrodecusto)) {
+            $msg_erro = "Campo Centro de Custo é obrigatório!";
+            break;
+        }
+
+        if (empty($c_tipo)) {
+            $msg_erro = "Campo Tipo é obrigatório!";
+            break;
+        }
+
+        if (empty($c_setor)) {
+            $msg_erro = "Campo Setor é obrigatório!";
+            break;
+        }
+
+
        
         // verifico a id do tipo selecionado no combo
         $c_sql_secundario = "SELECT tipos.id FROM tipos where tipos.descricao='$c_tipo' ORDER BY tipos.descricao";
@@ -240,7 +287,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       
 
         <br>
-        <?php
+       
+        <div class="container content-box">
+             <?php
         if (!empty($msg_erro)) {
             echo "
             <div class='alert alert-warning' role='alert'>
@@ -252,7 +301,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             ";
         }
         ?>
-        <div class="container content-box">
             <div class='alert alert-info' role='alert'>
                 <div style="padding-left:15px;">
                     <img Align="left" src="\gop\images\escrita.png" alt="30" height="35">
@@ -286,14 +334,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Descrição *</label>
                                 <div class="col-sm-6">
-                                    <input type="text" maxlength="120" class="form-control" name="descricao" value="<?php echo $c_descricao; ?>" required>
+                                    <input type="text" maxlength="120" class="form-control" name="descricao" value="<?php echo $c_descricao; ?>">
                                 </div>
                             </div>
 
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Patrimônio no. *</label>
                                 <div class="col-sm-3">
-                                    <input type="text" maxlength="20" class="form-control" name="patrimonio" value="<?php echo $c_patrimonio; ?>" required>
+                                    <input type="text" maxlength="20" class="form-control" name="patrimonio" value="<?php echo $c_patrimonio; ?>">
                                 </div>
                                 <label class="col-sm-1 col-form-label">No. Série</label>
                                 <div class="col-sm-2">
@@ -304,14 +352,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Modelo *</label>
                                 <div class="col-sm-6">
-                                    <input type="text" maxlength="90" class="form-control" name="modelo" value="<?php echo $c_modelo; ?>" required>
+                                    <input type="text" maxlength="90" class="form-control" name="modelo" value="<?php echo $c_modelo; ?>">
                                 </div>
                             </div>
                             <hr>
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Fornecedor *</label>
                                 <div class="col-sm-6">
-                                    <select class="form-select form-select-lg mb-3" id="fornecedor" name="fornecedor" required>
+                                    <select class="form-select form-select-lg mb-3" id="fornecedor" name="fornecedor">
                                         <option></option>
                                         <?php
                                         // select da tabela de fornecedores
@@ -330,7 +378,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Fabricante * </label>
                                 <div class="col-sm-6">
-                                    <select class="form-select form-select-lg mb-3" id="fabricante" name="fabricante" required>
+                                    <select class="form-select form-select-lg mb-3" id="fabricante" name="fabricante">
                                         <option></option>
                                         <?php
                                         // select da tabela de fabricantes
@@ -355,7 +403,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Oficina </label>
                                 <div class="col-sm-2">
-                                    <select class="form-select form-select-lg mb-3" id="oficina" name="oficina" required>
+                                    <select class="form-select form-select-lg mb-3" id="oficina" name="oficina">
                                         <option></option>
                                         <?php
                                         // select da tabela de oficinas
@@ -369,9 +417,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         ?>
                                     </select>
                                 </div>
-                                <label class="col-sm-1 col-form-label">Marca * </label>
+                                <label class="col-sm-1 col-form-label">Marca</label>
                                 <div class="col-sm-2">
-                                    <select class="form-select form-select-lg mb-3" id="marca" name="marca" required>
+                                    <select class="form-select form-select-lg mb-3" id="marca" name="marca">
                                         <option></option>
                                         <?php
                                         // select da tabela de Marcas
@@ -389,7 +437,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Espaço Físico * </label>
                                 <div class="col-sm-5">
-                                    <select class="form-select form-select-lg mb-3" id="espaco" name="espaco" required>
+                                    <select class="form-select form-select-lg mb-3" id="espaco" name="espaco">
                                         <option></option>
                                         <?php
                                         // select da tabela de espacos fisicos
@@ -408,7 +456,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Centro de Custo *</label>
                                 <div class="col-sm-5">
-                                    <select class="form-select form-select-lg mb-3" id="centrodecusto" name="centrodecusto" required>
+                                    <select class="form-select form-select-lg mb-3" id="centrodecusto" name="centrodecusto">
                                         <option></option>
                                         <?php
                                         // select da tabela de centro de custo
@@ -426,7 +474,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Tipo </label>
                                 <div class="col-sm-5">
-                                    <select class="form-select form-select-lg mb-3" id="tipo" name="tipo" required>
+                                    <select class="form-select form-select-lg mb-3" id="tipo" name="tipo" >
                                         <option></option>
                                         <?php
                                         // select da tabela de tipos
@@ -445,7 +493,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="row mb-3">
                                 <label class="col-sm-3 col-form-label">Setor *</label>
                                 <div class="col-sm-5">
-                                    <select class="form-select form-select-lg mb-3" id="setor" name="setor" required>
+                                    <select class="form-select form-select-lg mb-3" id="setor" name="setor">
                                         <option></option>
                                         <?php
                                         // select da tabela de setores
@@ -461,7 +509,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 </div>
                             </div>
                             <div class="row mb-3">
-                                <label class="col-sm-3 col-form-label">Nota Fiscal *</label>
+                                <label class="col-sm-3 col-form-label">Nota Fiscal </label>
                                 <div class="col-sm-2">
                                     <input type="text" maxlength="20" class="form-control" name="notafiscal" value="<?php echo $c_notafiscal; ?>">
                                 </div>

@@ -35,6 +35,10 @@ try {
     //echo $c_email;
     //die;
     $mail->addAddress($c_email, 'GOP');     // endereco para onde será enviado
+    // e-mail para cópia oculta
+    if (!empty($c_email_copia))
+        $mail->addBCC($c_email_copia, 'GOP');
+   
     if (!empty($c_email_oficina))
         $mail->addCC($c_email_oficina, 'GOP');
     //Content
